@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>لیست دانش‌آموزان</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+    <h1 class="mb-4">لیست دانش‌آموزان</h1>
+    <a href="{% url 'add_student' %}" class="btn btn-primary mb-3">افزودن دانش‌آموز جدید</a>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>نام</th>
+                <th>نمرات</th>
+                <th>میانگین</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.grades|join:", " }}</td>
+                <td>{{ student.average }}</td>
+                <td>
+                    <a href="{% url 'edit_student' student.pk %}" class="btn btn-warning btn-sm">ویرایش</a>
+                    <a href="{% url 'delete_student' student.pk %}" class="btn btn-danger btn-sm">حذف</a>
+                    <a href="{% url 'student_detail' student.pk %}" class="btn btn-info btn-sm">مشاهده</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">هیچ دانش‌آموزی ثبت نشده است.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+
+
