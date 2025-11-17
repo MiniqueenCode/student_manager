@@ -20,14 +20,23 @@ This project allows users to **create, read, update, and delete (CRUD)** student
 ## 🗂 Project Structure
 
 student_manager_project/
+
 │
+
 ├── student_manager/
+
 │ ├── manage.py
+
 │ ├── db.sqlite3
+
 │ ├── student_manager/ # Project settings
+
 │ └── students/ # Main app for student CRUD
+
 │
+
 └── README.md
+
 
 
 ---
